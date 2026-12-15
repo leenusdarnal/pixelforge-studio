@@ -114,7 +114,8 @@
   function restoreRecovery(): void {
     if (!recovery) return;
     saveStatus = 'Restoring local project…';
-    window.postMessage({ type: 'PIXELFORGE_RESTORE', project: recovery.project }, window.location.origin);
+    const project = $state.snapshot(recovery.project);
+    window.postMessage({ type: 'PIXELFORGE_RESTORE', project }, window.location.origin);
   }
 
   function handleEditorReady(): void {
